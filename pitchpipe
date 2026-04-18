@@ -90,14 +90,16 @@ def note_to_freq(note):
     return freq
 
 def build_ffplay_input(lines, tempo=None, fade_in=0.01, fade_out=0.01, sample_rate=44100):
-    """
+    """Returns a string to use with ffplay -i
+
     lines: list of strings each like "[k1=v1,k2=v2... %] A4 B4|3 4"
     Each line is a track with notes on the left held for the durations on the right.
     Parameters (waveform, release, etc.) are assigned at the start and end with %.
+
+    Durations may take the form dur, dur/fade_out, or dur/fade_in/fade_out
     If fewer durations than pitches in a track, durations loop around.
-    Durations may also take the form dur/fade_out or dur/fade_in/fade_out
-    Returns a string to use with ffplay -i
-    If tempo specified, it's length of eighth-note in ms and durations are multiplied by it
+
+    If tempo specified, it's the length of an eighth-note in ms; durations are multiplied by it
     (not technically a tempo but it's easier to implement; todo list item)
     """
     # each line in file, to be played simultaneously
